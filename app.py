@@ -1,4 +1,4 @@
-"""Interfaz gráfica sencilla para el Ordenador Automático de Archivos."""
+
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from organizer import (
 
 
 class OrganizerApp:
-    """Ventana principal con botones de vista previa, ordenamiento y deshacer."""
+   
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -55,7 +55,7 @@ class OrganizerApp:
             bg="#0f172a",
         ).pack(anchor="w", pady=(2, 0))
 
-        # Selector de carpeta
+       
         folder_frame = tk.Frame(self.root, bg="#1e293b", bd=0, highlightthickness=1, highlightbackground="#334155")
         folder_frame.pack(fill="x", pady=8, **pad)
 
@@ -95,7 +95,7 @@ class OrganizerApp:
             side="left"
         )
 
-        # Botones de acción
+        
         actions = tk.Frame(self.root, bg="#0f172a")
         actions.pack(fill="x", pady=8, **pad)
 
@@ -105,7 +105,7 @@ class OrganizerApp:
         self._btn(actions, "✨ Ordenar ahora", self._organize, "#16a34a", "#ffffff").pack(side="left", padx=(0, 8))
         self._btn(actions, "↩️ Deshacer último orden", self._undo, "#d97706", "#ffffff").pack(side="right")
 
-        # Cuadro de resultados
+      
         self.log = ScrolledText(
             self.root,
             font=("Consolas", 10),
@@ -124,7 +124,7 @@ class OrganizerApp:
             "• No se tocan carpetas existentes ni accesos directos (.lnk).\n"
         )
 
-        # Barra de estado
+      
         tk.Label(
             self.root,
             textvariable=self.status_var,
